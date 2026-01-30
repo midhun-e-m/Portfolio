@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Midhun E M | AI & Full Stack Engineer</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #06b6d4;
+            --accent: #d946ef;
+            --dark-bg: #0f172a;
+            --text: #f8fafc;
+            --text-dim: #94a3b8;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-hover: rgba(255, 255, 255, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* DYNAMIC ANIMATED BACKGROUND */
+        .background-mesh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(217, 70, 239, 0.15), transparent 25%),
+                radial-gradient(circle at 50% 80%, rgba(6, 182, 212, 0.15), transparent 25%);
+            animation: gradientShift 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes gradientShift {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* SCROLL ANIMATION UTILITIES */
+        .hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            background: rgba(15, 23, 42, 0.7);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            padding-top: 60px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-text-highlight {
+            background: linear-gradient(120deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .cta-btn {
+            padding: 12px 35px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -5px rgba(217, 70, 239, 0.5);
+        }
+
+        /* SECTIONS GENERAL */
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-header {
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+        }
+
+        .section-header::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            margin-top: 10px;
+            border-radius: 2px;
+        }
+
+        /* GLASS CARDS */
+        .glass-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s, background 0.3s, border-color 0.3s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            background: var(--glass-hover);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+        }
+
+        /* PROJECTS GRID */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .project-icon {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .tags {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            font-size: 0.8rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.05);
+            color: var(--secondary);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+        }
+
+        /* TIMELINE (EDUCATION) */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .timeline-item {
+            margin-left: 30px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -36px;
+            top: 5px;
+            width: 14px;
+            height: 14px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .year {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        /* CONTACT FOOTER */
+        .contact-section {
+            text-align: center;
+            background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .contact-btn:hover {
+            background: var(--secondary);
+            color: var(--dark-bg);
+            border-color: var(--secondary);
+        }
+
+        /* MOBILE RESPONSIVENESS */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            section { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-mesh"></div>
+
+    <nav>
+        <div class="logo">Midhun E M</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <a href="#contact" class="cta-btn" style="padding: 8px 20px; font-size: 0.9rem;">Hire Me</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content hidden">
+            <h1>Building the <span class="hero-text-highlight">AI-Native</span><br>Mobile Experience</h1>
+            <p>I merge mathematical logic with Full Stack development to build intelligent, context-aware applications. Currently an MCA student based in Idukki, India.</p>
+            <div style="margin-top: 30px;">
+                <a href="#projects" class="cta-btn">View My Work</a>
+                <a href="https://github.com/midhun-e-m" target="_blank" class="cta-btn" style="background: transparent; border: 1px solid var(--glass-border); margin-left: 10px;">GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-header hidden">
+            <h2>Featured Projects</h2>
+        </div>
+        <div class="project-grid">
+            
+            <div class="glass-card hidden">
+                <div class="project-icon"><i class="fab fa-android"></i></div>
+                <h3>LLM Android Assistant</h3>
+                <p style="color: var(--text-dim); font-size: 0.95rem; margin: 15px 0;">
+                    An OS-level agent that bypasses traditional voice limits. It interprets natural language to control system apps, send messages, and manage tasks using LLM orchestration.
+                </p>
+                <div class="tags">
+                    <span class="tag">Kotlin</span>
+                    <span class="tag">OpenAI API</span>
+                    <span class="tag">Intent Handling</span>
+                </div>
+            </div>
+
+            <div class="glass-card hidden">
+                <div class="project-icon"><i class="fas fa-robot"></i></div>
+                <h3>Multi-Model AI Router</h3>
+                <p style="color: var(--text-dim); font-size: 0.95rem; margin: 15px 0;">
+                    Intelligent backend that routes queries to the best LLM (Groq vs Gemini) based on complexity and media type (Text/Image).
+                </p>
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">FastAPI</span>
+                    <span class="tag">Streamlit</span>
+                </div>
+                <a href="https://github.com/midhun-e-m/Multi-Model-Bot" target="_blank" style="display:inline-block; margin-top:15px; color:var(--accent); text-decoration:none; font-size:0.9rem;">View Code &rarr;</a>
+            </div>
+
+            <div class="glass-card hidden" style="border-top: 2px solid var(--accent);">
+                <div class="project-icon"><i class="fas fa-heartbeat"></i></div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h3>MediAssist</h3>
+                    <span style="font-size:0.7rem; background:rgba(217, 70, 239, 0.2); color:var(--accent); padding:2px 8px; border-radius:4px;">IN PROGRESS</span>
+                </div>
+                <p style="color: var(--text-dim); font-size: 0.95rem; margin: 15px 0;">
+                    Emergency response system integrating live geolocation tracking and critical health profile dashboards for rapid medical assistance.
+                </p>
+                <div class="tags">
+                    <span class="tag">PHP Backend</span>
+                    <span class="tag">Geolocation</span>
+                    <span class="tag">Mobile</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="grid-2" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px;">
+            
+            <div class="hidden">
+                <div class="section-header">
+                    <h2>Education & Roots</h2>
+                </div>
+                <p style="color: var(--text-dim); margin-bottom: 20px;">
+                    My journey started with pure logic in Mathematics, which now forms the backbone of my approach to AI and Algorithm design.
+                </p>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="year">2024 - Present</div>
+                        <h4>Master of Computer Applications (MCA)</h4>
+                        <div style="font-size: 0.9rem; color: var(--text-dim);">Nirmala College, Muvattupuzha</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot" style="background: var(--secondary); box-shadow: 0 0 10px var(--secondary);"></div>
+                        <div class="year">2021 - 2024</div>
+                        <h4>B.Sc. Mathematics with CS</h4>
+                        <div style="font-size: 0.9rem; color: var(--text-dim);">Pavanatma College, Murickassery</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="skills" class="hidden">
+                <div class="section-header">
+                    <h2>Tech Stack</h2>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                        <span>Python (FastAPI, AI)</span>
+                        <span>Advanced</span>
+                    </div>
+                    <div style="height:6px; background:rgba(255,255,255,0.1); border-radius:3px;">
+                        <div style="height:100%; width:90%; background:var(--secondary); border-radius:3px;"></div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                        <span>Android (Kotlin)</span>
+                        <span>Intermediate</span>
+                    </div>
+                    <div style="height:6px; background:rgba(255,255,255,0.1); border-radius:3px;">
+                        <div style="height:100%; width:75%; background:var(--accent); border-radius:3px;"></div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                        <span>Java, PHP & Backend</span>
+                        <span>Strong</span>
+                    </div>
+                    <div style="height:6px; background:rgba(255,255,255,0.1); border-radius:3px;">
+                        <div style="height:100%; width:85%; background:var(--primary); border-radius:3px;"></div>
+                    </div>
+                </div>
+
+                 <div class="glass-card" style="margin-top: 30px; text-align:center; padding: 20px;">
+                    <i class="fas fa-certificate" style="color: gold; margin-bottom: 10px;"></i>
+                    <h4>NPTEL Certified</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-dim);">Data Mining</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="hidden">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Let's Build Something Intelligent</h2>
+            <p style="color: var(--text-dim);">Open for opportunities in Android Development and AI Engineering.</p>
+            
+            <div class="contact-links">
+                <a href="mailto:midhunem470@gmail.com" class="contact-btn">
+                    <i class="fas fa-envelope"></i> midhunem470@gmail.com
+                </a>
+                <a href="tel:+918281642577" class="contact-btn">
+                    <i class="fas fa-phone-alt"></i> +91 8281642577
+                </a>
+                <a href="https://www.linkedin.com/in/midhun-e-m" target="_blank" class="contact-btn">
+                    <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.hidden').forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
